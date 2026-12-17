@@ -4,6 +4,7 @@ import random
 pygame.init()
 screen_widht=800
 screen_height=600
+pygame.display.set_caption("Flappy Bird")
 screen=pygame.display.set_mode((screen_widht,screen_height))
 elevation=screen_height*0.8
 fps=60
@@ -22,14 +23,13 @@ def background():
     scaled_background=pygame.transform.scale(background1,(800,600))
     screen.blit(scaled_background,(800,600))
 while True:
-    if __name__=="__main__":
-        running=True
-        for event in pygame.event.get():
-            if event.type==pygame.KEYDOWN:
-                    if event.key==pygame.K_ESCAPE:
-                        running=False
-        background()
-        pipe_image()
-        bird_image()
-
+        if __name__=="__main__":
+            running=True
+            for event in pygame.event.get():
+                if event.type==pygame.KEYDOWN:
+                        if event.key==pygame.K_ESCAPE:
+                            running=False
+            background()
+            pipe_image()
+            bird_image()
         

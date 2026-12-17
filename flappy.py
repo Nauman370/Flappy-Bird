@@ -1,6 +1,7 @@
 import pygame
 from pygame.locals import *
 import random
+pygame.init()
 screen_widht=800
 screen_height=600
 screen=pygame.display.set_mode((screen_widht,screen_height))
@@ -22,7 +23,6 @@ def background():
     screen.blit(scaled_background,(800,600))
 while True:
     if __name__=="__main__":
-        pygame.init()
         running=True
         for event in pygame.event.get():
             if event.type==pygame.KEYDOWN:

@@ -9,12 +9,13 @@ screen=pygame.display.set_mode((screen_widht,screen_height))
 elevation=screen_height*0.8
 clock=pygame.time.Clock()
 fps=60
-pipe_x=21
-pipe_y=32
+pipe_x=411
+pipe_y=78
 pipe_image1=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\pipe.png").convert_alpha()
 scaled__pipe=pygame.transform.scale(pipe_image1,(pipe_x,pipe_y))
+pipe_pos_x=random.randint(0,pipe_x)
 def pipe_image():
-    screen.blit(scaled__pipe,(22,55))
+    screen.blit(scaled__pipe,(pipe_pos_x,399))
 bird_x=25
 bird_y=32
 bird_image1=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\bird.png").convert_alpha()

@@ -25,6 +25,15 @@ game_images={
        "bird":player_image_scaled,
        'pipe2':pipe_image2_scaled,
 }
+font=pygame.font.Font("freesansbold.tff",55)
+menurunning=True
+def menu():
+       birdpos_x=int(screen_widht/5)
+       birdpos_y=int(screen_height/2)
+       screen.blit(background1,(0,0))
+       screen.blit(game_images["bird"],(birdpos_x,birdpos_y))
+       menutext=font.render("Flappy Bird(but blue not yellow)",True,(0,0,256))
+       screen.blit(menutext,400,300)
 background1=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\background.jpg").convert_alpha()
 bg_widht=(background1.get_width())
 tiles=math.ceil(screen_widht/bg_widht)+1
@@ -32,15 +41,19 @@ scroll=0
 running=True
 if __name__=="__main__":
     while running:
+            if menurunning==True:
+                   menu()
+            if menurunning==False:
+                   game()
+                       
             clock.tick(fps)
-            birdpos_x=int(screen_widht/5)
-            birdpos_y=int(screen_height/2)
-            screen.blit(background1,(0,0))
-            screen.blit(game_images["bird"],(birdpos_x,birdpos_y))
             for event in pygame.event.get():   
                     if event.type==pygame.QUIT or event.type==pygame.KEYDOWN and event.key==pygame.K_ESCAPE:
                                 running=False
                     elif event.type==pygame.KEYDOWN:
                           if event.key==pygame.K_f:
                               pygame.display.toggle_fullscreen()
+                          if event.key==pygame.K_SPACE or event.key==pygame.K_UP:
+                                 menurunning=False
+                                 
             pygame.display.update()

@@ -64,9 +64,15 @@ def game():
        for i in range(0,tiles):
               screen.blit(background1,(i*bg_widht+scroll,0))
        scroll-=5
-       if abs(scroll)>screen_widht:
+       if abs(scroll)>=bg_widht:
               scroll=0
-running=True
+       score=0
+       vertical=int(screen_height/5)
+       horizontal=int(screen_widht/2)
+       ground=0
+       first_pipe=pipe()
+       second_pipe=pipe()
+       up_pipe=
 if __name__=="__main__":
     while running:
             if menurunning==True:
@@ -81,7 +87,7 @@ if __name__=="__main__":
                     elif event.type==pygame.KEYDOWN:
                           if event.key==pygame.K_f:
                               pygame.display.toggle_fullscreen()
-                          if event.key==pygame.K_SPACE or event.key==pygame.K_UP:
+                          if event.key==pygame.K_SPACE or event.key==pygame.K_UP or event.key==pygame.K_RETURN:
                                  menurunning=False
                                  
             pygame.display.update()

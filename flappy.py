@@ -128,7 +128,13 @@ if isgameover is True:
 birdcenter=birdpos_x+game_images["bird"].get_width()/2
 for pipe in pipe_pos:
        pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
-       
+       if pipecenter<=birdcenter <pipecenter +4:
+              score+=1
+              scorefont=pygame.font.Font("freesansbold.ttf",21)
+              scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
+              screen.blit(scoretext,(750,25))
+                                         
+              
 
 
 

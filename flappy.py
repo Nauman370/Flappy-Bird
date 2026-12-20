@@ -72,9 +72,23 @@ def game():
        ground=0
        first_pipe=pipe()
        second_pipe=pipe()
-       up_pipe=
+       down_pipe=[
+              {
+                     "x":screen_widht+100,
+                     "y":first_pipe[1] ['y']},
+              {      "x":screen_widht+200,
+                     "y":second_pipe[1]['y']}
+       ]
+       up_pipe=[
+
+              { 
+                     "x":screen_widht+100,
+                     "y":first_pipe[0] ['y']},
+              {      "x":screen_widht+200,
+                     "y":second_pipe[0]['y']}
+              ]
 if __name__=="__main__":
-    while running:
+       while running:
             if menurunning==True:
                    menu()
             if menurunning==False:

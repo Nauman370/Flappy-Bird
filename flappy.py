@@ -67,7 +67,7 @@ def pipe():
        ]
        return pipe_pos
 def game():
-       global scroll,down_pipe,up_pipe          
+       global birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity       
        for i in range(0,tiles):
               screen.blit(background1,(i*bg_widht+scroll,0))
        scroll-=5
@@ -98,7 +98,7 @@ def game():
        bird_velocity_y=-9
        bird_max_velocity=-10
        bird_min_velocity=-8
-       bird_gravity=1
+       birdgravity=1
        if bird_flapping==True:
               bird_flapping_velocity=-8
               if vertical>0:
@@ -125,6 +125,16 @@ isgameover=False
 if isgameover is True:
        gameover(birdpos_y,birdpos_x,down_pipe,up_pipe)
        screen_over()
+
+
+
+
+
+
+
+
+if bird_velocity_y<bird_max_velocity and bird_flapping is False:
+       bird_velocity_y+=birdgravity
 while running:
             
             if menurunning==True:

@@ -52,7 +52,7 @@ def menu():
        menutext=font.render("Flappy Bird",True,(123,1,255))
        screen.blit(menutext,(320,200))
        gametext=font.render("Press Enter to play",True,(212,255,1))
-       screen.blit(gametext,(222,300))
+       screen.blit(gametext,(310,270))
 
 def screen_over():
        overtext=fontover.render("You Died :(",True,(255,1,1))
@@ -119,25 +119,26 @@ def game():
         
               for p in up_pipe:
                      pipeHeight = game_images['pipe'].get_height()
-                     if (vertical < pipeHeight + p['y'] and abs(birdpos_x - p['x']) < game_images['pipe'].get_width()):
+                     if (vertical < pipeHeight + p['y'] and abs(horizontal - p['x']) < game_images['pipe'].get_width()):
                             return True
             
               for p in down_pipe:
                      if (vertical + game_images['bird'].get_height() > p['y']) and abs(horizontal - p['x']) < game_images['pipe'].get_width():
                             return True     
               return False
-       if gameover(birdpos_y, birdpos_x, down_pipe, up_pipe):
+       if gameover(vertical, horizontal, down_pipe, up_pipe):
               screen_over()
-birdcenter=birdpos_x+game_images["bird"].get_width()/2
-for pipe in pipe_pos:
-       pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
-       if pipecenter<=birdcenter <pipecenter +4:
-              score+=1
-              scorefont=pygame.font.Font("freesansbold.ttf",21)
-              scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
-              screen.blit(scoretext,(750,25))
-if bird_velocity_y<bird_max_velocity and bird_flapping is False:
-       bird_velocity_y+=birdgravity
+       birdcenter=birdpos_x+game_images["bird"].get_width()/2
+       for pipe in pipe_pos:
+
+              pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
+              if pipecenter<=birdcenter <pipecenter +4:
+                     score+=1
+                     scorefont=pygame.font.Font("freesansbold.ttf",21)
+                     scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
+                     screen.blit(scoretext,(750,25))
+              if bird_velocity_y<bird_max_velocity and bird_flapping is False:
+                     bird_velocity_y+=birdgravity
 while running:
             
             if menurunning==True:

@@ -104,8 +104,8 @@ def game():
               ]
        pipevelocity=-4
        bird_velocity_y=-9
-       bird_max_velocity=-10
-       bird_min_velocity=-8
+       bird_max_velocity=10
+       bird_min_velocity=8
        birdgravity=1
        if bird_flapping==True:
               bird_flapping_velocity=-8
@@ -128,17 +128,17 @@ def game():
               return False
        if gameover(vertical, horizontal, down_pipe, up_pipe):
               screen_over()
-       birdcenter=birdpos_x+game_images["bird"].get_width()/2
-       for pipe in pipe_pos:
+       birdcenter=horizontal+game_images["bird"].get_width()/2
+       for p in pipe_pos:
 
-              pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
+              pipecenter=p["x"]+game_images["pipe"].get_width()/2
               if pipecenter<=birdcenter <pipecenter +4:
                      score+=1
                      scorefont=pygame.font.Font("freesansbold.ttf",21)
                      scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
                      screen.blit(scoretext,(750,25))
-              if bird_velocity_y<bird_max_velocity and bird_flapping is False:
-                     bird_velocity_y+=birdgravity
+       if bird_velocity_y<bird_max_velocity and bird_flapping is False:
+              bird_velocity_y+=birdgravity
 while running:
             
             if menurunning==True:

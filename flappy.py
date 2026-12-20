@@ -67,7 +67,7 @@ def pipe():
        ]
        return pipe_pos
 def game():
-       global scroll,down_pipe           
+       global scroll,down_pipe,up_pipe          
        for i in range(0,tiles):
               screen.blit(background1,(i*bg_widht+scroll,0))
        scroll-=5
@@ -108,11 +108,11 @@ def game():
                for event in pygame.event.get():
                        if event.key==KEYDOWN and event.key==pygame.K_SPACE or event.key==pygame.K_UP:
                           bird_flapping=True     
-def gameover():
+def gameover(birdpos_y,birdpos_x,down_pipe,up_pipe):
 
        if birdpos_y>elevation+25 or birdpos_y<0:
               return True
-       for pipes in pipe_pos:
+       for pipes in up_pipe:
               pipeHeight = game_images['pipeimage'][0].get_height()
               if(birdpos_y < pipeHeight + pipe['y'] 
            and abs(birdpos_x - pipe['x']) < game_images['pipeimage'][0].get_width()):
@@ -123,8 +123,7 @@ def gameover():
             return True
 isgameover=False
 if isgameover is True:
-       gameover()
-if isgameover is False:
+       gameover(birdpos_y,birdpos_x,down_pipe,up_pipe)
        screen_over()
 while running:
             

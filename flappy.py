@@ -74,17 +74,11 @@ def pipe():
 
        ]
        return pipe_pos
-def game():
-       global birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity       
-       for i in range(0,tiles):
-              screen.blit(background1,(i*bg_widht+scroll,0))
-       scroll-=5
-       if abs(scroll)>=bg_widht:
-              scroll=0
+def reset():
+       global score,vertical,horizontal,down_pipe,up_pipe,bird_velocity_y
        score=0
        vertical=int(screen_height/5)
        horizontal=int(screen_widht/2)
-       ground=0
        first_pipe=pipe()
        second_pipe=pipe()
        down_pipe=[
@@ -102,15 +96,35 @@ def game():
               {      "x":screen_widht+200,
                      "y":second_pipe[0]['y']}
               ]
-       pipevelocity=-4
        bird_velocity_y=-9
+       
+def game():
+       global vertical,birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity       
+       for i in range(0,tiles):
+              screen.blit(background1,(i*bg_widht+scroll,0))
+       scroll-=5
+       if abs(scroll)>=bg_widht:
+              scroll=0
+       for p1,p2 in zip(up_pipe,down_pipe):
+              p1['x']+=pipevelocity
+              p2['x']+=pipevelocity
+
+              screen.blit(game_images["pipe"],(p1["x"],p1["y"]))
+              screen.blit(game_images["pipe2"],(p2["x"],p2["y"]))
+
+              
+       ground=0
+       pipevelocity=-4
        bird_max_velocity=10
        bird_min_velocity=8
        birdgravity=1
+       vertical+=bird_velocity_y
        if bird_flapping==True:
               bird_flapping_velocity=-8
               if vertical>0:
                      bird_velocity_y=bird_flapping_velocity
+              elif bird_velocity_y<bird_max_velocity:
+                     bird_velocity_y+=birdgravity
        bird_flapping=False  
        def gameover(vertical, horizontal, down_pipe, up_pipe):
 
@@ -139,6 +153,7 @@ def game():
                      screen.blit(scoretext,(750,25))
        if bird_velocity_y<bird_max_velocity and bird_flapping is False:
               bird_velocity_y+=birdgravity
+       
 while running:
             
             if menurunning==True:
@@ -154,6 +169,7 @@ while running:
                           if event.key==pygame.K_f:
                               pygame.display.toggle_fullscreen()
                           if event.key==pygame.K_RETURN:
+                                 reset()
                                  menurunning=False
                           if event.key==pygame.K_r:
                                 menurunning=True

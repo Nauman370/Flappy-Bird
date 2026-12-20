@@ -62,13 +62,13 @@ def screen_over():
        screen.blit(text,(200,300))
 def pipe():
        global pipe_pos
-       limit = screen_height / 3
+       gap = 180
        pipe_height = game_images["pipe"].get_height()
-       y2 = limit + random.randint(0, int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
+       y2 = random.randint(220, int(screen_height - 120))
+       y1 = y2 - gap - pipe_height
        offset_pipe = screen_widht + 10
-       y1 = pipe_height - y2 + limit
        pipe_pos = [
-              {'x': offset_pipe, 'y': -y1},
+              {'x': offset_pipe, 'y': y1},
               {'x': offset_pipe, 'y': y2}
        ]
        return pipe_pos
@@ -133,18 +133,22 @@ def game():
               bird_velocity_y+=birdgravity
        bird_flapping=False  
        def gameover(vertical, horizontal, down_pipe, up_pipe):
-
               if vertical > elevation + 25 or vertical < 0:
                      return True
-        
+
+              pipe_w = game_images['pipe'].get_width()
+              pipe_h = game_images['pipe'].get_height()
+              bird_w = game_images['bird'].get_width()
+              bird_h = game_images['bird'].get_height()
+              bird_rect = pygame.Rect(horizontal, vertical, bird_w, bird_h).inflate(-55, -55)
               for p in up_pipe:
-                     pipeHeight = game_images['pipe'].get_height()
-                     if (vertical < pipeHeight + p['y'] and abs(horizontal - p['x']) < game_images['pipe'].get_width()):
+                     top_rect = pygame.Rect(p['x'], p['y'], pipe_w, pipe_h).inflate(-15, -10)
+                     if bird_rect.colliderect(top_rect):
                             return True
-            
               for p in down_pipe:
-                     if (vertical + game_images['bird'].get_height() > p['y']) and abs(horizontal - p['x']) < game_images['pipe'].get_width():
-                            return True     
+                     bottom_rect = pygame.Rect(p['x'], p['y'], pipe_w, pipe_h).inflate(-15, -10)
+                     if bird_rect.colliderect(bottom_rect):
+                            return True
               return False
        if gameover(vertical, horizontal, down_pipe, up_pipe):
               screen_over()
@@ -158,7 +162,6 @@ def game():
        screen.blit(scoretext, (580, 25))
        if bird_velocity_y<bird_max_velocity and bird_flapping is False:
               bird_velocity_y+=birdgravity
-       
 while running:
             
             if menurunning==True:

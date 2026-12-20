@@ -112,7 +112,14 @@ def game():
               screen.blit(game_images["pipe"],(p1["x"],p1["y"]))
               screen.blit(game_images["pipe2"],(p2["x"],p2["y"]))
 
-              
+       if 0<up_pipe['x']<5:
+              newpipe=pipe()
+              up_pipe.append(newpipe[0])
+              down_pipe.append(newpipe[1])
+       screen.blit(game_images["bird"],(horizontal,vertical))
+       if up_pipe['x']<game_images["pipe"].get_width():
+              up_pipe.pop[0]
+              down_pipe.pop[0]
        ground=0
        pipevelocity=-4
        bird_max_velocity=10
@@ -123,8 +130,8 @@ def game():
               bird_flapping_velocity=-8
               if vertical>0:
                      bird_velocity_y=bird_flapping_velocity
-              elif bird_velocity_y<bird_max_velocity:
-                     bird_velocity_y+=birdgravity
+       elif bird_velocity_y<bird_max_velocity:       
+              bird_velocity_y+=birdgravity
        bird_flapping=False  
        def gameover(vertical, horizontal, down_pipe, up_pipe):
 

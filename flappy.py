@@ -35,6 +35,7 @@ game_images={
 }
 font=pygame.font.Font("freesansbold.ttf",25)
 menurunning=True
+dead=False
 scroll=0
 bg_widht=(background1.get_width())
 tiles=math.ceil(screen_widht/bg_widht)+1
@@ -75,6 +76,7 @@ def pipe():
 
 def reset():
        global score,vertical,horizontal,down_pipe,up_pipe,bird_velocity_y
+       dead=False
        score=0
        vertical=int(screen_height/5)
        horizontal=int(screen_widht/2)
@@ -98,7 +100,7 @@ def reset():
        bird_velocity_y=-9
        
 def game():
-       global vertical,birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity
+       global dead, vertical,birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity
        ground=0
        pipevelocity=-4
        bird_max_velocity=10
@@ -151,7 +153,7 @@ def game():
                             return True
               return False
        if gameover(vertical, horizontal, down_pipe, up_pipe):
-              screen_over()
+              dead=True
        birdcenter = horizontal + game_images["bird"].get_width() / 2
        for p in up_pipe:
               pipecenter = p["x"] + game_images["pipe"].get_width() / 2
@@ -166,7 +168,9 @@ while running:
             
             if menurunning==True:
                    menu()
-            if menurunning==False:
+            elif dead==True:
+                   screen_over()
+            else:
                    game()
                        
             clock.tick(fps)
@@ -178,9 +182,10 @@ while running:
                               pygame.display.toggle_fullscreen()
                           if event.key==pygame.K_SPACE or event.key==pygame.K_UP:
                                  bird_flapping=True
-                          if event.key==pygame.K_RETURN:
+                          if event.key==pygame.K_RETURN and menurunning is True:
                                  reset()
                                  menurunning=False
                           if event.key==pygame.K_r:
+                                dead=False
                                 menurunning=True
             pygame.display.update()

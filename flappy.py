@@ -112,18 +112,18 @@ def game():
               if vertical>0:
                      bird_velocity_y=bird_flapping_velocity
        bird_flapping=False  
-       def gameover(birdpos_y, birdpos_x, down_pipe, up_pipe):
+       def gameover(vertical, horizontal, down_pipe, up_pipe):
 
-              if birdpos_y > elevation + 25 or birdpos_y < 0:
+              if vertical > elevation + 25 or vertical < 0:
                      return True
         
               for p in up_pipe:
                      pipeHeight = game_images['pipe'].get_height()
-                     if (birdpos_y < pipeHeight + p['y'] and abs(birdpos_x - p['x']) < game_images['pipe'].get_width()):
+                     if (vertical < pipeHeight + p['y'] and abs(birdpos_x - p['x']) < game_images['pipe'].get_width()):
                             return True
             
               for p in down_pipe:
-                     if (birdpos_y + game_images['bird'].get_height() > p['y']) and abs(birdpos_x - p['x']) < game_images['pipe'].get_width():
+                     if (vertical + game_images['bird'].get_height() > p['y']) and abs(horizontal - p['x']) < game_images['pipe'].get_width():
                             return True     
               return False
        if gameover(birdpos_y, birdpos_x, down_pipe, up_pipe):

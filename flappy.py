@@ -125,7 +125,10 @@ isgameover=False
 if isgameover is True:
        gameover(birdpos_y,birdpos_x,down_pipe,up_pipe)
        screen_over()
-
+birdcenter=birdpos_x+game_images["bird"].get_width()/2
+for pipe in pipe_pos:
+       pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
+       
 
 
 

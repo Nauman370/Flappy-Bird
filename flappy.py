@@ -44,8 +44,8 @@ def menu():
        screen.blit(game_images["bird"],(birdpos_x,birdpos_y))
        menutext=font.render("Flappy Bird",True,(123,1,255))
        screen.blit(menutext,(320,200))
-       gametext=font.render("Press Enter or Space to play",True,(1,255,1))
-       screen.blit
+       gametext=font.render("Press Enter or Space to play",True,(212,255,1))
+       screen.blit(gametext,(222,300))
 def pipe():
        limit=screen_height/3
        pipe_height=game_images["pipe"].get_height()

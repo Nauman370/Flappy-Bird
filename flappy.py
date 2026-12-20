@@ -87,6 +87,8 @@ def game():
               {      "x":screen_widht+200,
                      "y":second_pipe[0]['y']}
               ]
+       pipevelocity=-4
+       
 if __name__=="__main__":
        while running:
             if menurunning==True:

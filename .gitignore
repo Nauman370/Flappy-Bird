@@ -1,0 +1,9 @@
+*.toc
+*.pyc
+*.pkg
+*.pyz
+*.txt
+build/FlappyBird/xref-FlappyBird.html
+*.spec
+*.jpg
+*.png

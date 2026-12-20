@@ -9,6 +9,8 @@ pygame.display.set_caption("Flappy Bird")
 screen=pygame.display.set_mode((screen_widht,screen_height),RESIZABLE|SCALED)
 elevation=screen_height*0.8
 clock=pygame.time.Clock()
+running=True
+bird_flapping=False
 fps=30
 bird_x=85
 bird_y=95
@@ -37,6 +39,10 @@ scroll=0
 bg_widht=(background1.get_width())
 tiles=math.ceil(screen_widht/bg_widht)+1
 fontover=pygame.font.Font("freesansbold.ttf",31)
+birdpos_x=[]
+birdpos_y=[]
+down_pipe=[]
+up_pipe=[]
 def menu():
        global birdpos_x, birdpos_y
        birdpos_x=int(screen_widht/5)
@@ -52,11 +58,13 @@ def screen_over():
        overtext=fontover.render("You Died :(",True,(255,1,1))
        screen.blit(menu_backgroundscaled,(0,0))
        screen.blit(overtext,(200,200))
+       text=fontover.render("press R to go to menu",True,(125,135,121))
+       screen.blit(text,(200,300))
 def pipe():
        global pipe_pos
        limit=screen_height/3
        pipe_height=game_images["pipe"].get_height()
-       y2=limit+random.randintint (0,int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
+       y2=limit+random.randint (0,int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
        offset_pipe=screen_widht+10
        y1=pipe_height-y2+limit
        pipe_pos=[
@@ -103,28 +111,23 @@ def game():
               bird_flapping_velocity=-8
               if vertical>0:
                      bird_velocity_y=bird_flapping_velocity
-       bird_flapping=False
-       while True():
-               for event in pygame.event.get():
-                       if event.key==KEYDOWN and event.key==pygame.K_SPACE or event.key==pygame.K_UP:
-                          bird_flapping=True     
-def gameover(birdpos_y,birdpos_x,down_pipe,up_pipe):
+       bird_flapping=False  
+       def gameover(birdpos_y, birdpos_x, down_pipe, up_pipe):
 
-       if birdpos_y>elevation+25 or birdpos_y<0:
-              return True
-       for pipes in up_pipe:
-              pipeHeight = game_images['pipeimage'][0].get_height()
-              if(birdpos_y < pipeHeight + pipe['y'] 
-           and abs(birdpos_x - pipe['x']) < game_images['pipeimage'][0].get_width()):
+              if birdpos_y > elevation + 25 or birdpos_y < 0:
                      return True
-       for pipe in down_pipe:
         
-        if (birdpos_y + game_images['flappybird'].get_height() > pipe['y'])and abs(birdpos_x - pipe['x']) < game_images['pipeimage'][0].get_width():
-            return True
-isgameover=False
-if isgameover is True:
-       gameover(birdpos_y,birdpos_x,down_pipe,up_pipe)
-       screen_over()
+              for p in up_pipe:
+                     pipeHeight = game_images['pipe'].get_height()
+                     if (birdpos_y < pipeHeight + p['y'] and abs(birdpos_x - p['x']) < game_images['pipe'].get_width()):
+                            return True
+            
+              for p in down_pipe:
+                     if (birdpos_y + game_images['bird'].get_height() > p['y']) and abs(birdpos_x - p['x']) < game_images['pipe'].get_width():
+                            return True     
+              return False
+       if gameover(birdpos_y, birdpos_x, down_pipe, up_pipe):
+              screen_over()
 birdcenter=birdpos_x+game_images["bird"].get_width()/2
 for pipe in pipe_pos:
        pipecenter=pipe["x"]+game_images["pipe"].get_width()/2
@@ -133,15 +136,6 @@ for pipe in pipe_pos:
               scorefont=pygame.font.Font("freesansbold.ttf",21)
               scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
               screen.blit(scoretext,(750,25))
-                                         
-              
-
-
-
-
-
-
-
 if bird_velocity_y<bird_max_velocity and bird_flapping is False:
        bird_velocity_y+=birdgravity
 while running:
@@ -160,4 +154,6 @@ while running:
                               pygame.display.toggle_fullscreen()
                           if event.key==pygame.K_RETURN:
                                  menurunning=False
+                          if event.key==pygame.K_r:
+                                menurunning=True
             pygame.display.update()

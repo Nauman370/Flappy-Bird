@@ -2,6 +2,13 @@ import pygame
 from pygame.locals import *
 import random
 import math
+import os
+import sys
+
+def resource_path(name):
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, "assets", name)
+
 pygame.init()
 screen_widht=800
 screen_height=600
@@ -16,15 +23,15 @@ bird_x=85
 bird_y=95
 pipe_x=100
 pipe_y=300
-player_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\bird.png").convert_alpha()
+player_image=pygame.image.load(resource_path("bird.png")).convert_alpha()
 player_image_scaled=pygame.transform.scale(player_image,(bird_x,bird_y))
-pipe_image=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\pipe.png").convert_alpha()
+pipe_image=pygame.image.load(resource_path("pipe.png")).convert_alpha()
 pipe_image_scaled=pygame.transform.scale(pipe_image,(pipe_x,pipe_y))
-pipe_image2=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\pipe2.png").convert_alpha()
+pipe_image2=pygame.image.load(resource_path("pipe2.png")).convert_alpha()
 pipe_image2_scaled=pygame.transform.scale(pipe_image2,(pipe_x,pipe_y))
-background1=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\background.jpg").convert_alpha()
+background1=pygame.image.load(resource_path("background.jpg")).convert_alpha()
 background1_scaled=pygame.transform.scale(background1,(0,0))
-menu_background=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\backgroundmenu.jpg").convert_alpha()
+menu_background=pygame.image.load(resource_path("backgroundmenu.jpg")).convert_alpha()
 menu_backgroundscaled=pygame.transform.scale(menu_background,(800,600))
 game_images={
        "ground":background1_scaled,

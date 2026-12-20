@@ -32,7 +32,7 @@ game_images={
 font=pygame.font.Font("freesansbold.ttf",55)
 menurunning=True
 def menu():
-       global birdpos_y
+       global birdpos_y, birdpos_x
        birdpos_x=int(screen_widht/5)
        birdpos_y=int(screen_height/2)
        screen.blit(background1,(0,0))
@@ -46,20 +46,12 @@ def pipe():
        offset_pipe=screen_widht+10
        y1=pipe_height-y2+limit
        pipe_pos=[
-              {'x': offset_pipe, 'y': y1}
+              {'x': offset_pipe, 'y': y1},
 
               {'x':offset_pipe,'y':y2}
 
        ]
        return pipe_pos
-real_height_bird=birdpos_y+game_images["bird"].get_height()
-
-def game_over():
-       if birdpos_y>elevation-25 or birdpos_y<0:
-              return True
-       elif 
-       
-
 bg_widht=(background1.get_width())
 tiles=math.ceil(screen_widht/bg_widht)+1
 scroll=0

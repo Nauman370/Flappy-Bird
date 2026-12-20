@@ -36,6 +36,7 @@ menurunning=True
 scroll=0
 bg_widht=(background1.get_width())
 tiles=math.ceil(screen_widht/bg_widht)+1
+fontover=pygame.font.Font("freesansbold.ttf",31)
 def menu():
        global birdpos_x, birdpos_y
        birdpos_x=int(screen_widht/5)
@@ -44,9 +45,15 @@ def menu():
        screen.blit(game_images["bird"],(birdpos_x,birdpos_y))
        menutext=font.render("Flappy Bird",True,(123,1,255))
        screen.blit(menutext,(320,200))
-       gametext=font.render("Press Enter or Space to play",True,(212,255,1))
+       gametext=font.render("Press Enter to play",True,(212,255,1))
        screen.blit(gametext,(222,300))
+
+def screen_over():
+       overtext=fontover.render("You Died :(",True,(255,1,1))
+       screen.blit(menu_backgroundscaled,(0,0))
+       screen.blit(overtext,(200,200))
 def pipe():
+       global pipe_pos
        limit=screen_height/3
        pipe_height=game_images["pipe"].get_height()
        y2=limit+random.randintint (0,int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
@@ -60,7 +67,7 @@ def pipe():
        ]
        return pipe_pos
 def game():
-       global scroll             
+       global scroll,down_pipe           
        for i in range(0,tiles):
               screen.blit(background1,(i*bg_widht+scroll,0))
        scroll-=5
@@ -88,9 +95,39 @@ def game():
                      "y":second_pipe[0]['y']}
               ]
        pipevelocity=-4
-       
-if __name__=="__main__":
-       while running:
+       bird_velocity_y=-9
+       bird_max_velocity=-10
+       bird_min_velocity=-8
+       bird_gravity=1
+       if bird_flapping==True:
+              bird_flapping_velocity=-8
+              if vertical>0:
+                     bird_velocity_y=bird_flapping_velocity
+       bird_flapping=False
+       while True():
+               for event in pygame.event.get():
+                       if event.key==KEYDOWN and event.key==pygame.K_SPACE or event.key==pygame.K_UP:
+                          bird_flapping=True     
+def gameover():
+
+       if birdpos_y>elevation+25 or birdpos_y<0:
+              return True
+       for pipes in pipe_pos:
+              pipeHeight = game_images['pipeimage'][0].get_height()
+              if(birdpos_y < pipeHeight + pipe['y'] 
+           and abs(birdpos_x - pipe['x']) < game_images['pipeimage'][0].get_width()):
+                     return True
+       for pipe in down_pipe:
+        
+        if (birdpos_y + game_images['flappybird'].get_height() > pipe['y'])and abs(birdpos_x - pipe['x']) < game_images['pipeimage'][0].get_width():
+            return True
+isgameover=False
+if isgameover is True:
+       gameover()
+if isgameover is False:
+       screen_over()
+while running:
+            
             if menurunning==True:
                    menu()
             if menurunning==False:
@@ -103,7 +140,6 @@ if __name__=="__main__":
                     elif event.type==pygame.KEYDOWN:
                           if event.key==pygame.K_f:
                               pygame.display.toggle_fullscreen()
-                          if event.key==pygame.K_SPACE or event.key==pygame.K_UP or event.key==pygame.K_RETURN:
+                          if event.key==pygame.K_RETURN:
                                  menurunning=False
-                                 
             pygame.display.update()

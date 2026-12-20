@@ -62,18 +62,17 @@ def screen_over():
        screen.blit(text,(200,300))
 def pipe():
        global pipe_pos
-       limit=screen_height/3
-       pipe_height=game_images["pipe"].get_height()
-       y2=limit+random.randint (0,int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
-       offset_pipe=screen_widht+10
-       y1=pipe_height-y2+limit
-       pipe_pos=[
-              {'x': offset_pipe, 'y': y1},
-
-              {'x':offset_pipe,'y':y2}
-
+       limit = screen_height / 3
+       pipe_height = game_images["pipe"].get_height()
+       y2 = limit + random.randint(0, int(screen_height - game_images["ground"].get_height() - 1.2 * limit))
+       offset_pipe = screen_widht + 10
+       y1 = pipe_height - y2 + limit
+       pipe_pos = [
+              {'x': offset_pipe, 'y': -y1},
+              {'x': offset_pipe, 'y': y2}
        ]
        return pipe_pos
+
 def reset():
        global score,vertical,horizontal,down_pipe,up_pipe,bird_velocity_y
        score=0
@@ -99,7 +98,12 @@ def reset():
        bird_velocity_y=-9
        
 def game():
-       global vertical,birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity       
+       global vertical,birdgravity, bird_max_velocity,bird_velocity_y,bird_flapping, bird_min_velocity,scroll,down_pipe,up_pipe,score,horizontal,ground,pipevelocity
+       ground=0
+       pipevelocity=-4
+       bird_max_velocity=10
+       bird_min_velocity=8
+       birdgravity=1
        for i in range(0,tiles):
               screen.blit(background1,(i*bg_widht+scroll,0))
        scroll-=5
@@ -112,20 +116,15 @@ def game():
               screen.blit(game_images["pipe"],(p1["x"],p1["y"]))
               screen.blit(game_images["pipe2"],(p2["x"],p2["y"]))
 
-       if 0<up_pipe['x']<5:
-              newpipe=pipe()
+       if 0 < up_pipe[0]['x'] < 5:
+              newpipe = pipe()
               up_pipe.append(newpipe[0])
               down_pipe.append(newpipe[1])
-       screen.blit(game_images["bird"],(horizontal,vertical))
-       if up_pipe['x']<game_images["pipe"].get_width():
-              up_pipe.pop[0]
-              down_pipe.pop[0]
-       ground=0
-       pipevelocity=-4
-       bird_max_velocity=10
-       bird_min_velocity=8
-       birdgravity=1
-       vertical+=bird_velocity_y
+       vertical += bird_velocity_y
+       screen.blit(game_images["bird"], (horizontal, vertical))
+       if up_pipe[0]['x'] < -game_images["pipe"].get_width():
+              up_pipe.pop(0)
+              down_pipe.pop(0)
        if bird_flapping==True:
               bird_flapping_velocity=-8
               if vertical>0:
@@ -149,15 +148,14 @@ def game():
               return False
        if gameover(vertical, horizontal, down_pipe, up_pipe):
               screen_over()
-       birdcenter=horizontal+game_images["bird"].get_width()/2
-       for p in pipe_pos:
-
-              pipecenter=p["x"]+game_images["pipe"].get_width()/2
-              if pipecenter<=birdcenter <pipecenter +4:
-                     score+=1
-                     scorefont=pygame.font.Font("freesansbold.ttf",21)
-                     scoretext=scorefont.render(f"Your your_score is {score}",True,(255,255,255))
-                     screen.blit(scoretext,(750,25))
+       birdcenter = horizontal + game_images["bird"].get_width() / 2
+       for p in up_pipe:
+              pipecenter = p["x"] + game_images["pipe"].get_width() / 2
+              if pipecenter <= birdcenter < pipecenter + 4:
+                     score += 1
+       scorefont = pygame.font.Font("freesansbold.ttf", 21)
+       scoretext = scorefont.render(f"score:{score}", True, (255, 255, 255))
+       screen.blit(scoretext, (580, 25))
        if bird_velocity_y<bird_max_velocity and bird_flapping is False:
               bird_velocity_y+=birdgravity
        
@@ -175,6 +173,8 @@ while running:
                     elif event.type==pygame.KEYDOWN:
                           if event.key==pygame.K_f:
                               pygame.display.toggle_fullscreen()
+                          if event.key==pygame.K_SPACE or event.key==pygame.K_UP:
+                                 bird_flapping=True
                           if event.key==pygame.K_RETURN:
                                  reset()
                                  menurunning=False

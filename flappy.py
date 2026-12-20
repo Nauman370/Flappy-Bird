@@ -22,23 +22,30 @@ pipe_image2=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\pipe2
 pipe_image2_scaled=pygame.transform.scale(pipe_image2,(pipe_x,pipe_y))
 background1=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\background.jpg").convert_alpha()
 background1_scaled=pygame.transform.scale(background1,(0,0))
+menu_background=pygame.image.load(r"C:\Users\Dell\Documents\GitHub\Flappy-Bird\backgroundmenu.jpg").convert_alpha()
+menu_backgroundscaled=pygame.transform.scale(menu_background,(800,600))
 game_images={
        "ground":background1_scaled,
        "pipe": pipe_image_scaled,
        "bird":player_image_scaled,
        'pipe2':pipe_image2_scaled,
-       
+       "menu" : menu_backgroundscaled      
 }
-font=pygame.font.Font("freesansbold.ttf",55)
+font=pygame.font.Font("freesansbold.ttf",25)
 menurunning=True
+scroll=0
+bg_widht=(background1.get_width())
+tiles=math.ceil(screen_widht/bg_widht)+1
 def menu():
-       global birdpos_y, birdpos_x
+       global birdpos_x, birdpos_y
        birdpos_x=int(screen_widht/5)
-       birdpos_y=int(screen_height/2)
-       screen.blit(background1,(0,0))
+       birdpos_y=int(screen_height/8)
+       screen.blit(menu_backgroundscaled,(0,0))
        screen.blit(game_images["bird"],(birdpos_x,birdpos_y))
-       menutext=font.render("Flappy Bird(but blue not yellow)",True,(0,0,255))
-       screen.blit(menutext,(400,300))
+       menutext=font.render("Flappy Bird",True,(123,1,255))
+       screen.blit(menutext,(320,200))
+       gametext=font.render("Press Enter or Space to play",True,(1,255,1))
+       screen.blit
 def pipe():
        limit=screen_height/3
        pipe_height=game_images["pipe"].get_height()
@@ -52,9 +59,13 @@ def pipe():
 
        ]
        return pipe_pos
-bg_widht=(background1.get_width())
-tiles=math.ceil(screen_widht/bg_widht)+1
-scroll=0
+def game():
+       global scroll             
+       for i in range(0,tiles):
+              screen.blit(background1,(i*bg_widht+scroll,0))
+       scroll-=5
+       if abs(scroll)>screen_widht:
+              scroll=0
 running=True
 if __name__=="__main__":
     while running:
